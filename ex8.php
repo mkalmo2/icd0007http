@@ -1,12 +1,5 @@
 <?php
 
-if (param('cmd') === 'ok') {
-    print "OK";
-} else if (param('cmd') === 'redirect') {
-    header('Location: target.html');
-} else {
-    print "parameter cmd must be 'ok' or 'redirect'";
-}
 
 
 

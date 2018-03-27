@@ -8,19 +8,6 @@ $data = [];
 
 if ($cmd === 'form') {
     $data['$path'] = 'tpl/form.html';
-} else if ($cmd === 'save') {
-    $answer = param('answer');
-    if (intval($answer) === 10) {
-        header('Location: ?cmd=success');
-        return;
-    }
-
-    $data['$path'] = 'tpl/form.html';
-    $data['$error'] = 'Proovige uuesti!';
-    $data['$answer'] = $answer;
-
-} else if ($cmd === 'success') {
-    $data['$path'] = 'tpl/success.html';
 } else {
     throw new Exception('invalid command');
 }
