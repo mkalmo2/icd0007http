@@ -2,9 +2,9 @@
 
 require_once 'socket.php';
 
-$request = "GET /hw6.php?nr=1&userName=alice HTTP/1.1
-Host: mkalmo.xyz
+$request = "GET / HTTP/1.1
+Host: www.neti.ee
 
 ";
 
-print makeWebRequest("mkalmo.xyz", 80, $request);
+print makeWebRequest("www.neti.ee", 443, $request);

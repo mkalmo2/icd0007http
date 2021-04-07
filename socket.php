@@ -4,6 +4,10 @@ function makeWebRequest($host, $port, $contents) {
 
     $contents = preg_replace('/(\r\n)|\n/', "\r\n", $contents);
 
+    if ($port === 443) {
+        $host = 'tls://' . $host;
+    }
+
     try {
 
         $fp = fsockopen($host, $port, $errno, $errStr, 1);
@@ -16,6 +20,8 @@ function makeWebRequest($host, $port, $contents) {
 
         fwrite($fp, $contents);
 
+        fflush($fp);
+
         $response = '';
 
         while (true) {
@@ -27,14 +33,10 @@ function makeWebRequest($host, $port, $contents) {
                 return $response;
             }
 
-            if (stream_get_meta_data($fp)['timed_out']
-                && empty($response)) {
-
+            if (stream_get_meta_data($fp)['timed_out'] && empty($response)) {
                 return 'Error: request timed out';
             }
         }
-
-        return $response;
 
     } finally {
         if (is_resource($fp)) {
